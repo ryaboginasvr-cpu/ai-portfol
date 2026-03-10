@@ -1,0 +1,548 @@
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>Светлана Рябогина · AI-портфолио</title>
+    <!-- Подключаем шрифт Inter для современного чистого вида -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (бесплатная иконка) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #f9faff 0%, #f0f3fd 100%);
+            color: #1a1e2b;
+            line-height: 1.5;
+            padding: 2rem 1.5rem;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.6);
+            backdrop-filter: blur(4px);
+            border-radius: 3rem 3rem 2rem 2rem;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.15);
+        }
+
+        /* ---------- ГРАДИЕНТНЫЙ ЗАГОЛОВОК С ПРОЗРАЧНОСТЬЮ ---------- */
+        .hero-title {
+            font-size: clamp(2rem, 8vw, 4rem);
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #0b1c3a, #2a3f6e, #3b5b9b);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+            position: relative;
+            display: inline-block;
+            /* эффект прозрачности через наложение полупрозрачного слоя */
+            text-shadow: 0 2px 10px rgba(23, 55, 113, 0.15);
+        }
+
+        .hero-title::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 50%, rgba(255,255,255,0.4), transparent 70%);
+            pointer-events: none;
+            mix-blend-mode: overlay;
+        }
+
+        .subhead {
+            font-size: 1.2rem;
+            color: #4a5270;
+            margin-top: 0.25rem;
+            margin-bottom: 3rem;
+            border-left: 4px solid #3a7bd5;
+            padding-left: 1.25rem;
+            background: linear-gradient(90deg, rgba(58,123,213,0.06), transparent);
+        }
+
+        /* ---------- КАРТОЧКИ НАВЫКОВ (АКЦЕНТ) ---------- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2.5rem 0;
+        }
+
+        .skill-card {
+            background: white;
+            border-radius: 2rem;
+            padding: 1.8rem 1.5rem;
+            box-shadow: 0 8px 20px -6px rgba(0, 20, 40, 0.12);
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+            border: 1px solid rgba(255,255,255,0.6);
+            backdrop-filter: blur(2px);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 24px 36px -12px rgba(23, 78, 162, 0.25);
+            border-color: #acc9ff;
+            background: #ffffff;
+        }
+
+        .skill-icon {
+            font-size: 2.2rem;
+            background: linear-gradient(135deg, #1f2b48, #2e4b88);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .skill-card h3 {
+            font-size: 1.45rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            color: #121826;
+            border-bottom: 2px solid rgba(48, 108, 193, 0.2);
+            padding-bottom: 0.5rem;
+            margin-bottom: 0.9rem;
+        }
+
+        .skill-desc {
+            color: #2c334b;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            flex: 1;
+        }
+
+        /* акцентный элемент внутри карточки — пример (кеис) */
+        .example-block {
+            background: #eef3fe;
+            border-radius: 1.2rem;
+            padding: 0.9rem 1rem;
+            margin-top: 0.8rem;
+            border-left: 4px solid #3f7ee6;
+            font-size: 0.9rem;
+            color: #10172b;
+            transition: background 0.2s;
+        }
+
+        .skill-card:hover .example-block {
+            background: #e1eafe;
+        }
+
+        .example-block strong {
+            color: #003b9e;
+            font-weight: 600;
+            display: block;
+            margin-bottom: 0.25rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .example-block i {
+            font-size: 0.85rem;
+            color: #2050a0;
+        }
+
+        /* ---------- СЕТКА ИНСТРУМЕНТОВ (ТЕГИ) ---------- */
+        .tools-section {
+            margin: 3rem 0 2.5rem;
+        }
+
+        .section-label {
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #344e7c;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-label i {
+            color: #3f7ee6;
+            font-size: 1.2rem;
+        }
+
+        .tags-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .tool-tag {
+            background: white;
+            border-radius: 60px;
+            padding: 0.5rem 1.2rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #15273f;
+            box-shadow: 0 2px 6px rgba(0,33,84,0.08);
+            border: 1px solid rgba(62, 110, 204, 0.2);
+            transition: all 0.15s;
+            backdrop-filter: blur(4px);
+        }
+
+        .tool-tag:hover {
+            background: #182e4e;
+            color: white;
+            border-color: #182e4e;
+            transform: scale(1.02);
+            box-shadow: 0 6px 14px rgba(33,78,160,0.25);
+        }
+
+        /* ---------- ПРИМЕРЫ КЕЙСОВ (ВЫДЕЛЕННЫЕ БЛОКИ) ---------- */
+        .case-highlight {
+            background: linear-gradient(105deg, #ffffff 0%, #f5f9ff 100%);
+            border-radius: 2rem;
+            padding: 2rem;
+            margin: 2rem 0;
+            border: 1px solid #cfdfff;
+            box-shadow: 0 10px 20px -12px #12356b33;
+            transition: border 0.2s;
+        }
+
+        .case-highlight:hover {
+            border-color: #2b6ed7;
+        }
+
+        .case-title {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.6rem;
+            font-weight: 600;
+            background: linear-gradient(145deg, #1f3b62, #3f65a5);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .case-title i {
+            color: #3466aa;
+            font-size: 1.9rem;
+            background: rgba(42, 92, 186, 0.15);
+            padding: 0.5rem;
+            border-radius: 50%;
+        }
+
+        .case-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 1.5rem 0 0.8rem;
+        }
+
+        .stat-badge {
+            background: #0b1f3b;
+            color: white;
+            border-radius: 60px;
+            padding: 0.4rem 1.2rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .stat-badge i {
+            color: #62b5ff;
+        }
+
+        /* ---------- ВИЗУАЛЬНАЯ ИЕРАРХИЯ: номера разделов ---------- */
+        .section-marker {
+            display: inline-block;
+            font-weight: 700;
+            font-size: 1.1rem;
+            background: #162b4a;
+            color: white;
+            border-radius: 40px;
+            padding: 0.2rem 1rem;
+            margin-right: 1rem;
+            letter-spacing: -0.2px;
+        }
+
+        h2 {
+            font-size: 1.9rem;
+            font-weight: 600;
+            color: #0b1d33;
+            margin: 2.2rem 0 1.2rem;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .accent-dot {
+            width: 12px;
+            height: 12px;
+            background: #2a6bd6;
+            border-radius: 20px;
+            display: inline-block;
+            margin-left: 0.8rem;
+            box-shadow: 0 0 0 3px rgba(42,107,214,0.2);
+        }
+
+        /* ---------- АДАПТИВНОСТЬ (mobile first улучшения) ---------- */
+        @media (max-width: 640px) {
+            body { padding: 0.8rem; }
+            .container { padding: 1.5rem 1rem; }
+            .skill-card { padding: 1.3rem; }
+            .case-title { font-size: 1.3rem; }
+            h2 { font-size: 1.5rem; }
+            .hero-title { word-break: break-word; }
+            .subhead { font-size: 1rem; }
+        }
+
+        /* произвольный разделитель */
+        .divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #a2c0ff, transparent);
+            margin: 2rem 0;
+        }
+
+        /* ссылка, но без реального перехода */
+        .fake-link {
+            color: #2f62b3;
+            text-decoration: none;
+            border-bottom: 1px dashed #8aafec;
+        }
+
+        /* мелкий текст экономии */
+        .saving-badge {
+            background: #d5e6a5;
+            color: #1b4b1b;
+            border-radius: 20px;
+            padding: 0.2rem 1rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- шапка с градиентным заголовком (прозрачность + overlay) -->
+    <h1 class="hero-title">ПОРТФОЛИО AI-навыков<br>финансового директора Рябогиной Светланы</h1>
+    <div class="subhead">Интеграция искусственного интеллекта в финансы · экономия времени до 98%</div>
+
+    <!-- раздел 1: Ключевые AI-навыки и практические кейсы (карточки) -->
+    <h2>
+        <span class="section-marker">1</span> Ключевые AI-навыки и практические кейсы
+        <span class="accent-dot"></span>
+    </h2>
+
+    <!-- сетка карточек, каждая содержит пример кейса внутри (выделенный блок) -->
+    <div class="skills-grid">
+        <!-- 1.1 Промт инжиниринг. Правила и приемы -->
+        <div class="skill-card">
+            <div class="skill-icon"><i class="fas fa-magic"></i></div>
+            <h3>1.1 Промт инжиниринг</h3>
+            <div class="skill-desc">Правила и приемы написания промтов. Роль, контекст, ограничения, формат. Усиление через тон, примеры, шкалы.</div>
+            <div class="example-block">
+                <strong><i class="fas fa-chart-line" style="margin-right:6px;"></i> Кейс: медклиника</strong>
+                Анализ причин низкой маржинальности + план из 5 шагов. <i>Экономия: 85-95% (было 4-8ч → 10-30мин).</i>
+            </div>
+        </div>
+
+        <!-- 1.2 Промт-инжиниринг. Техники написания -->
+        <div class="skill-card">
+            <div class="skill-icon"><i class="fas fa-pen-fancy"></i></div>
+            <h3>1.2 Промт-техники</h3>
+            <div class="skill-desc">Адаптация под задачу: пошаговое решение, диалог, структура. Стратегии, аналитика, автоматизация.</div>
+            <div class="example-block">
+                <strong><i class="fas fa-briefcase"></i> Кейс: мед + торговля</strong>
+                Комплексный анализ, SWOT, план ФД, причины низкой маржи. <i>Экономия: 85-90% (8-12ч → 1-2ч).</i>
+            </div>
+        </div>
+
+        <!-- 1.3 Транскрибация -->
+        <div class="skill-card">
+            <div class="skill-icon"><i class="fas fa-microphone-alt"></i></div>
+            <h3>1.3 Транскрибация</h3>
+            <div class="skill-desc">Конспекты, протоколы, ТЗ, КП. База знаний, адаптация сотрудников.</div>
+            <div class="example-block">
+                <strong><i class="fas fa-file-invoice"></i> Платежный календарь в 1С</strong>
+                Инструкции для новичков/секретарей. <i>Экономия: 85-90% (3-4ч → 10-15мин).</i>
+            </div>
+        </div>
+
+        <!-- 1.4 Проверка договоров -->
+        <div class="skill-card">
+            <div class="skill-icon"><i class="fas fa-file-signature"></i></div>
+            <h3>1.4 Проверка договоров</h3>
+            <div class="skill-desc">Классификация рисков, правки, деловая переписка.</div>
+            <div class="example-block">
+                <strong><i class="fas fa-user-tie"></i> Договор с самозанятым</strong>
+                Риски, новые формулировки, сопроводительное. <i>Экономия: 85-90% (4-6ч → 30-60мин).</i>
+            </div>
+        </div>
+
+        <!-- 1.5 Написание регламентов -->
+        <div class="skill-card">
+            <div class="skill-icon"><i class="fas fa-cubes"></i></div>
+            <h3>1.5 Регламенты BPMN</h3>
+            <div class="skill-desc">Проектирование структуры, таблицы, матрицы взаимодействия.</div>
+            <div class="example-block">
+                <strong><i class="fas fa-hand-holding-usd"></i> Управление ДЗ</strong>
+                Этапы от счёта до юристов, сроки, автоматизация. <i>Экономия: 80-85% (8-12ч → 1-2ч).</i>
+            </div>
+        </div>
+
+        <!-- 1.6 Формулы: написание и обучение -->
+        <div class="skill-card">
+            <div class="skill-icon"><i class="fas fa-calculator"></i></div>
+            <h3>1.6 Формулы / DAX / VBA</h3>
+            <div class="skill-desc">Power BI (DAX), Google Sheets, Excel, макросы, отладка.</div>
+            <div class="example-block">
+                <strong><i class="fas fa-table"></i> Анализ продаж</strong>
+                Формулы, VBA-скрипт (стоимость, план, форматирование). <i>Экономия: 85-90% (60-90мин → 5-10мин).</i>
+            </div>
+        </div>
+
+        <!-- 1.7 Нормализация данных -->
+        <div class="skill-card">
+            <div class="skill-icon"><i class="fas fa-database"></i></div>
+            <h3>1.7 Нормализация данных</h3>
+            <div class="skill-desc">Удаление дубликатов, форматы, классификация, реструктуризация.</div>
+            <div class="example-block">
+                <strong><i class="fas fa-google"></i> Google Таблицы</strong>
+                Контрагенты, статусы, категории — скрипт. <i>Экономия: 90-95% (4-6ч → 10-15мин).</i>
+            </div>
+        </div>
+
+        <!-- 1.8 Оценка DCF -->
+        <div class="skill-card">
+            <div class="skill-icon"><i class="fas fa-coins"></i></div>
+            <h3>1.8 Оценка DCF</h3>
+            <div class="skill-desc">Ставка дисконтирования, FCF, терм. стоимость, риски.</div>
+            <div class="example-block">
+                <strong><i class="fas fa-building"></i> Стоимость компании</strong>
+                Прогноз 5 лет, допуски, подробный отчет. <i>Экономия: 85-95% (4-8ч → 15-30мин).</i>
+            </div>
+        </div>
+
+        <!-- 1.9 Глубинное исследование -->
+        <div class="skill-card">
+            <div class="skill-icon"><i class="fas fa-globe"></i></div>
+            <h3>1.9 Глубинное исследование</h3>
+            <div class="skill-desc">Сбор фактов, внешние источники, аналит. отчеты.</div>
+            <div class="example-block">
+                <strong><i class="fas fa-tooth"></i> Стоматологии РФ</strong>
+                Объем, тренды, сегментация, таблицы. <i>Экономия: >95% (16-24ч → минуты).</i>
+            </div>
+        </div>
+
+        <!-- 1.10 Расчет заработной платы -->
+        <div class="skill-card">
+            <div class="skill-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+            <h3>1.10 Расчет ЗП / бонусы</h3>
+            <div class="skill-desc">Скрипты бонусов по KPI, мотивационная матрица.</div>
+            <div class="example-block">
+                <strong><i class="fas fa-salesforce"></i> Бонус от продаж</strong>
+                % выполнения, матрица, выплата. <i>Экономия: 85-90% (30-45мин → 5мин).</i>
+            </div>
+        </div>
+
+        <!-- 1.11 Выбор 1С -->
+        <div class="skill-card">
+            <div class="skill-icon"><i class="fas fa-cogs"></i></div>
+            <h3>1.11 Выбор 1С</h3>
+            <div class="skill-desc">Сравнение конфигураций, аргументация для переговоров.</div>
+            <div class="example-block">
+                <strong><i class="fas fa-clinic-medical"></i> Стоматология 1С</strong>
+                Предпроектное обследование, сравнение. <i>Экономия: 95-98% (4-8ч → 1-2мин).</i>
+            </div>
+        </div>
+
+        <!-- 1.12 Telegram боты / наличные -->
+        <div class="skill-card">
+            <div class="skill-icon"><i class="fab fa-telegram-plane"></i></div>
+            <h3>1.12 Telegram-боты</h3>
+            <div class="skill-desc">ТЗ, сценарии, ролевая модель, интеграция.</div>
+            <div class="example-block">
+                <strong><i class="fas fa-receipt"></i> Учет наличных</strong>
+                ТЗ для бота (согласование счетов). <i>Экономия: 93-96% (16-24ч → 1ч).</i>
+            </div>
+        </div>
+
+        <!-- 1.13 Онбординг / GPT-агент -->
+        <div class="skill-card">
+            <div class="skill-icon"><i class="fas fa-robot"></i></div>
+            <h3>1.13 Онбординг сотрудников</h3>
+            <div class="skill-desc">Обучающий GPT-агент с навигацией, промт, логика.</div>
+            <div class="example-block">
+                <strong><i class="fas fa-play-circle"></i> 1С:УТ 11</strong>
+                Помощник по видеоурокам. <i>Экономия: 95-98% (30-60мин → 1-2мин).</i>
+            </div>
+        </div>
+    </div> <!-- конец .skills-grid -->
+
+    <!-- ВЫДЕЛЕННЫЙ БЛОК С ПРИМЕРАМИ КЕЙСОВ (дополнительный акцент) -->
+    <div class="case-highlight">
+        <div class="case-title">
+            <i class="fas fa-star"></i> Практические кейсы: эффективность
+        </div>
+        <div class="case-stats">
+            <span class="stat-badge"><i class="far fa-clock"></i> Анализ медклиники: 10-30 мин</span>
+            <span class="stat-badge"><i class="far fa-clock"></i> Оценка DCF: 15-30 мин</span>
+            <span class="stat-badge"><i class="far fa-clock"></i> Регламент ДЗ: 1-2 ч</span>
+            <span class="stat-badge"><i class="far fa-clock"></i> Telegram-бот ТЗ: 1 ч</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 1rem;">
+            <div><i class="fas fa-check-circle" style="color: #2866cf;"></i> 1.1–1.13 охват всех направлений</div>
+            <div><i class="fas fa-check-circle" style="color: #2866cf;"></i> Экономия времени в среднем 85–95%</div>
+        </div>
+    </div>
+
+    <!-- Инструменты (сетка тегов) -->
+    <div class="tools-section">
+        <div class="section-label">
+            <i class="fas fa-tools"></i> Инструментарий / технологии
+        </div>
+        <div class="tags-cloud">
+            <span class="tool-tag">ChatGPT-4</span>
+            <span class="tool-tag">Claude 3</span>
+            <span class="tool-tag">Gemini</span>
+            <span class="tool-tag">Microsoft Copilot</span>
+            <span class="tool-tag">Power BI (DAX)</span>
+            <span class="tool-tag">Excel VBA</span>
+            <span class="tool-tag">Google Apps Script</span>
+            <span class="tool-tag">1С:УТ 11</span>
+            <span class="tool-tag">Telegram Bot API</span>
+            <span class="tool-tag">BPMN 2.0</span>
+            <span class="tool-tag">Make / Zapier</span>
+            <span class="tool-tag">Python (pandas)</span>
+            <span class="tool-tag">DCF-модели</span>
+            <span class="tool-tag">Airtable</span>
+            <span class="tool-tag">Notion AI</span>
+        </div>
+    </div>
+
+    <!-- Декоративная черта с акцентом -->
+    <div class="divider"></div>
+
+    <!-- повтор ключевой фразы и экономия времени -->
+    <p style="font-size: 1rem; color: #1d2f4b; background: #e2ebfe; border-radius: 60px; padding: 0.7rem 1.8rem; display: inline-block;">
+        ⚡ Каждый навык подтверждён практикой · Скорость без потери качества
+    </p>
+    <!-- небольшой footer -->
+    <div style="margin-top: 2.5rem; color: #364b73; border-top: 1px solid #b8cefd; padding-top: 1.5rem; display: flex; flex-wrap: wrap; justify-content: space-between;">
+        <span>© Рябогина Светлана, финансовый директор</span>
+        <span style="opacity: 0.75;"><i class="far fa-envelope"></i> ai.finance@example.com</span>
+    </div>
+</div>
+</body>
+</html>
